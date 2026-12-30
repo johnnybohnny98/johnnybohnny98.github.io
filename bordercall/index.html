@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>보더콜 · 빠지고 싶은 자리에서 자연스럽게</title>
+<link rel="alternate" hreflang="en" href="https://johnnybohnny98.github.io/bordercall/en/">
 <meta name="description" content="정한 시각에 진짜 같은 전화 모양 알람이 울려요. 회식·회의·모임에서 전화를 받으며 자연스럽게 일어나세요.">
 <meta property="og:title" content="보더콜">
 <meta property="og:description" content="빠지고 싶은 자리에서 자연스럽게 일어나요. 정한 시각에 진짜 같은 전화 모양 알람이 울려요.">
@@ -52,6 +53,10 @@
   .notes li + li { margin-top: 6px; }
   .contact { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; font-size: 15px; }
   .contact a { color: var(--ink); font-weight: 800; }
+  .stores { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .stores a { flex: 1 1 200px; display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 18px; background: var(--ink); color: var(--bg); font-weight: 800; font-size: 16px; text-decoration: none; }
+  .stores a.other { background: var(--faint); color: var(--ink); }
+  .lang { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--mute); text-decoration: none; padding: 8px 0 8px 12px; }
   footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
   footer a { color: var(--body); }
   @media (max-width: 480px) {
@@ -66,7 +71,7 @@
   <div class="top">
     <img src="img/icon-192.png" alt="보더콜 아이콘">
     <span class="name">보더콜</span>
-    <a class="soon store" href="https://apps.apple.com/kr/app/%EB%B3%B4%EB%8D%94%EC%BD%9C/id6825842247">앱스토어에서 받기</a>
+    <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   </div>
 
   <div class="hero">
@@ -75,6 +80,11 @@
       <img class="collie" src="img/collie-hello.webp" alt="">
     </div>
     <p class="lead">끝나지 않는 회의, 일어날 타이밍을 놓친 회식과 모임. 보더콜은 정한 시각에 진짜 같은 전화 모양 알람을 울려 줘요. 전화를 받으며 자리에서 일어나면 돼요.</p>
+  </div>
+
+  <div class="stores">
+    <a id="ios" href="https://apps.apple.com/kr/app/%EB%B3%B4%EB%8D%94%EC%BD%9C/id6825842247">아이폰 앱 받기</a>
+    <a id="android" href="https://play.google.com/store/apps/details?id=com.johnnysmarket.bordercall">안드로이드 앱 받기</a>
   </div>
 
   <div class="phones">
@@ -101,7 +111,8 @@
   <p class="label">알아 두세요</p>
   <ul class="notes">
     <li>보더콜은 진짜 전화를 걸거나 받지 않아요. 정한 시각에 전화처럼 보이는 알람을 울려요.</li>
-    <li>이름, 번호, 예약 시각은 휴대폰 안에만 저장돼요. 회원가입이 없고, 정보를 밖으로 보내지 않아요.</li>
+    <li>이름, 번호, 예약 시각은 휴대폰 안에만 저장돼요. 회원가입이 없어요.</li>
+    <li>직접 골라 볼 때만 구글 애드몹 광고가 나와요. 광고를 보여 주려고 구글이 처리하는 정보는 <a href="privacy.html" style="color:inherit">개인정보처리방침</a>에 있어요.</li>
   </ul>
 
   <p class="label">문의</p>
@@ -116,5 +127,15 @@
     © 2026 Johnny's Market
   </footer>
 </main>
+<script>
+  // 보고 있는 폰에 맞는 스토어 버튼을 앞에 검정으로, 다른 하나는 연한 색으로
+  (function () {
+    var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua);
+    if (!ios && !android) return;
+    var a = document.getElementById(ios ? 'ios' : 'android'), b = document.getElementById(ios ? 'android' : 'ios');
+    a.parentNode.insertBefore(a, b);
+    b.className = 'other';
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get BorderCall</title>
+<meta property="og:title" content="BorderCall">
+<meta property="og:description" content="Stuck? Collie's calling. A real-looking call rings right on time, so you can get up and go.">
+<meta property="og:image" content="https://johnnybohnny98.github.io/bordercall/en/img/og.png">
+<link rel="icon" type="image/png" href="../img/icon-64.png">
+<script>
+  // 링크 하나로: 아이폰이면 앱스토어, 안드로이드면 플레이 스토어, 컴퓨터면 소개 페이지.
+  // ?from=instagram 처럼 붙이면 플레이 콘솔 '획득 보고서'에 어디서 왔는지 남음 (안드로이드만)
+  (function () {
+    var ua = navigator.userAgent, from = (new URLSearchParams(location.search).get('from') || 'link').replace(/[^a-z0-9_-]/gi, '');
+    var to = '../en/';
+    if (/iPhone|iPad|iPod/.test(ua)) to = 'https://apps.apple.com/app/id6825842247';
+    else if (/Android/.test(ua)) to = 'https://play.google.com/store/apps/details?id=com.johnnysmarket.bordercall&referrer=' + encodeURIComponent('utm_source=' + from + '&utm_medium=social');
+    location.replace(to);
+  })();
+</script>
+<style>body{font-family:-apple-system,system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;color:#17181C;background:#FFD45A}a{color:inherit;font-weight:700}</style>
+</head>
+<body><p>Taking you to the store… <a href="../en/">Tap here if nothing happens</a></p></body>
+</html>

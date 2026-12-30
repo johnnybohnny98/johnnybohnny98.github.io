@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>BorderCall · A real-looking call, right on time</title>
+<meta name="description" content="Stuck in a never-ending meeting or a date going nowhere? BorderCall rings right on time with a real-looking call, so you can get up and go.">
+<link rel="canonical" href="https://johnnybohnny98.github.io/bordercall/en/">
+<link rel="alternate" hreflang="en" href="https://johnnybohnny98.github.io/bordercall/en/">
+<link rel="alternate" hreflang="ko" href="https://johnnybohnny98.github.io/bordercall/">
+<meta property="og:title" content="BorderCall">
+<meta property="og:description" content="Stuck? Collie's calling. A real-looking call rings right on time, so you can get up and go.">
+<meta property="og:image" content="https://johnnybohnny98.github.io/bordercall/en/img/og.png">
+<meta property="og:url" content="https://johnnybohnny98.github.io/bordercall/en/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/icon-64.png">
+<style>
+  @font-face { font-family: "BDC"; font-weight: 400; src: url(fonts/bdc-en-400.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "BDC"; font-weight: 600; src: url(fonts/bdc-en-600.woff2) format("woff2"); font-display: swap; }
+  @font-face { font-family: "BDC"; font-weight: 800; src: url(fonts/bdc-en-800.woff2) format("woff2"); font-display: swap; }
+  :root { --ink: #17181C; --body: #4C5058; --mute: #80858E; --line: #ECEEF1; --faint: #F3F4F6; --pop: #FFD45A; --bg: #FFFFFF; --card: #FFFFFF; --shadow: 0 1px 2px rgba(23,24,28,.04), 0 12px 32px rgba(23,24,28,.08); color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #F1F2F4; --body: #B7BCC4; --mute: #8A9099; --line: #2A2D33; --faint: #1C1E22; --pop: #C99A16; --bg: #111214; --card: #17191D; --shadow: 0 12px 32px rgba(0,0,0,.35); color-scheme: dark; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: "BDC", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; line-height: 1.6;  }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 20px 64px; }
+  .hl { background: linear-gradient(transparent 56%, var(--pop) 56%, var(--pop) 92%, transparent 92%); padding: 0 2px; }
+  .top { display: flex; align-items: center; gap: 14px; }
+  .top img { width: 64px; height: 64px; border-radius: 16px; box-shadow: var(--shadow); }
+  .top .name { font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
+  .top .soon { margin-left: auto; font-weight: 800; font-size: 13px; color: var(--ink); background: var(--faint); border-radius: 999px; padding: 6px 12px; }
+  .top .soon.store { background: var(--ink); color: var(--bg); text-decoration: none; white-space: nowrap; }
+  h1 { margin-top: 36px; font-weight: 800; font-size: 40px; line-height: 1.25; letter-spacing: -0.03em; }
+  .lead { margin-top: 16px; font-size: 17px; color: var(--body); }
+  .hero-head { margin-top: 36px; display: flex; align-items: flex-end; gap: 8px; }
+  .hero-head h1 { margin-top: 0; flex: 1; }
+  .hero-head .collie { width: 96px; flex: 0 0 96px; margin-bottom: -6px; }
+  .phones { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .phones figure { text-align: center; }
+  .phones img { width: 100%; border-radius: 22px; box-shadow: var(--shadow); border: 1px solid var(--line); display: block; }
+  .phones figcaption { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--mute); }
+  .label { margin-top: 52px; font-weight: 800; font-size: 14px; color: var(--mute); }
+  h2 { margin-top: 6px; font-weight: 800; font-size: 26px; letter-spacing: -0.02em; line-height: 1.3; }
+  .steps { margin-top: 18px; display: grid; gap: 10px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .step b { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .step .t { font-weight: 800; font-size: 16px; }
+  .step .d { font-size: 14px; color: var(--body); }
+  .two { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { background: var(--faint); border-radius: 18px; padding: 16px; }
+  .card .t { font-weight: 800; font-size: 15px; }
+  .card ul { margin-top: 8px; padding-left: 18px; font-size: 14px; color: var(--body); }
+  .notes { margin-top: 14px; padding-left: 18px; font-size: 15px; color: var(--body); }
+  .notes li + li { margin-top: 6px; }
+  .contact { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; font-size: 15px; }
+  .contact a { color: var(--ink); font-weight: 800; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+  footer a { color: var(--body); }
+  @media (max-width: 480px) {
+    h1 { font-size: 32px; }
+    .two { grid-template-columns: 1fr; }
+    .hero-head .collie { width: 72px; flex-basis: 72px; }
+  }
+
+  .stores { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .stores a { flex: 1 1 200px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; border-radius: 18px; background: var(--ink); color: var(--bg); font-weight: 800; font-size: 16px; text-decoration: none; }
+  .stores a.other { background: var(--faint); color: var(--ink); }
+  .stores svg { width: 20px; height: 20px; flex: 0 0 20px; }
+  .lang { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--mute); text-decoration: none; padding: 8px 0 8px 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="../img/icon-192.png" alt="BorderCall icon">
+    <span class="name">BorderCall</span>
+    <a class="lang" href="../" hreflang="ko" lang="ko">한국어</a>
+  </div>
+
+  <div class="hero">
+    <div class="hero-head">
+      <h1>Stuck?<br><span class="hl">Collie's calling.</span></h1>
+      <img class="collie" src="../img/collie-hello.webp" alt="">
+    </div>
+    <p class="lead">The meeting that could have been an email. The date going nowhere. BorderCall rings right on time with a real-looking call. Pick up, say “Yep, on my way,” and walk out.</p>
+  </div>
+
+  <div class="stores" id="stores">
+    <a id="ios" href="https://apps.apple.com/app/id6825842247"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>Get it for iPhone</a>
+    <a id="android" href="https://play.google.com/store/apps/details?id=com.johnnysmarket.bordercall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>Get it for Android</a>
+  </div>
+
+  <div class="phones">
+    <figure><img src="img/phone-home.webp" alt="Home screen where you pick who calls and how soon" loading="lazy"><figcaption>Pick who and when</figcaption></figure>
+    <figure><img src="img/phone-ring.webp" alt="Incoming call screen that shows up right on time" loading="lazy"><figcaption>It rings right on time</figcaption></figure>
+    <figure><img src="img/phone-call.webp" alt="Call screen with the timer running after you pick up" loading="lazy"><figcaption>The timer runs, too</figcaption></figure>
+  </div>
+
+  <p class="label">How it works</p>
+  <h2>One button, and you're out</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><div><div class="t">Pick who's getting you out</div><div class="d">Mom, Dad, Boss, Work, or the Dog Sitter. Change any name or number.</div></div></div>
+    <div class="step"><b>2</b><div><div class="t">Pick how soon</div><div class="d">10 sec, 30 sec, 1 min, 5 min, or an exact time.</div></div></div>
+    <div class="step"><b>3</b><div><div class="t">Hit the button and hang tight</div><div class="d">It rings right on time, even with your screen off.</div></div></div>
+  </div>
+
+  <p class="label">No time to plan?</p>
+  <h2><span class="hl">Rescue</span> is your eject button</h2>
+  <div class="two">
+    <div class="card"><div class="t">Android</div><ul><li>Galaxy: press the side button twice</li><li>Pixel: double tap the back</li><li>Quick Settings tile</li><li>Hold the app icon</li></ul></div>
+    <div class="card"><div class="t">iPhone</div><ul><li>Action button</li><li>Double tap the back</li><li>“Siri, BorderCall rescue”</li><li>Apple Watch</li></ul></div>
+  </div>
+
+  <p class="label">Good to know</p>
+  <ul class="notes">
+    <li>BorderCall doesn't make or receive real phone calls. The app makes the call screen you see.</li>
+    <li>It can't reach emergency services. In an emergency, call your local emergency number.</li>
+    <li>Caller names, numbers, and call times stay on your phone. There's no sign-up.</li>
+    <li>The app shows ads from Google AdMob when you choose to watch one. The <a href="privacy.html" style="color:inherit">Privacy Policy</a> explains what Google processes.</li>
+  </ul>
+
+  <p class="label">Contact</p>
+  <div class="contact">
+    Something off, or something you'd love to see? Drop me a line.<br>
+    <a href="mailto:johnnybohnny98@gmail.com">johnnybohnny98@gmail.com</a><br>
+    <a href="privacy.html">Privacy Policy</a>
+  </div>
+
+  <footer>
+    BorderCall · Made by Johnny's Market · <a href="../../donggeun/en/">More things I made</a><br>
+    &copy; 2026 Johnny's Market
+  </footer>
+</main>
+<script>
+  // 보고 있는 폰에 맞는 스토어 버튼을 앞에 검정으로, 다른 하나는 연한 색으로
+  (function () {
+    var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua);
+    // 화면 그림도 보고 있는 폰에 맞게 (기본은 갤럭시, 아이폰이면 아이폰 화면)
+    if (ios) document.querySelectorAll('.phones img').forEach(function (i) { i.src = i.getAttribute('src').replace('.webp', '-ios.webp'); });
+    if (!ios && !android) return;
+    var a = document.getElementById(ios ? 'ios' : 'android'), b = document.getElementById(ios ? 'android' : 'ios');
+    a.parentNode.insertBefore(a, b);
+    b.className = 'other';
+  })();
+</script>
+</body>
+</html>
